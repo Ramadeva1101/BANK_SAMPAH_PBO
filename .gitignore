@@ -1,0 +1,18 @@
+# Virtual environment
+.venv/
+venv/
+
+# Cache Python
+__pycache__/
+*.pyc
+
+# Database lokal (dibuat otomatis saat aplikasi dijalankan)
+data/*.db
+data/*.db-journal
+
+# Paket tugas anggota (dibagikan lewat zip, bukan lewat repo)
+_paket/
+
+# Editor
+.vscode/
+.idea/
