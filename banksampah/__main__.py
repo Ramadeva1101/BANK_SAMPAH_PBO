@@ -1,0 +1,47 @@
+"""Titik masuk aplikasi: python -m banksampah"""
+
+from banksampah.database import buka_koneksi, siapkan_skema
+from banksampah.exceptions import BankSampahError
+from banksampah.ui.menu_utama import MenuUtama
+from banksampah.ui.tampilan import console, pesan_error
+
+
+def susun_menu(conn):
+    """Membuat semua repository, service, dan menu dengan satu koneksi yang sama.
+
+    Setiap anggota mengisi bagiannya sendiri di bawah judulnya masing-masing.
+    Import ditulis di dalam bagian masing-masing agar perubahan tiap anggota
+    tidak bertabrakan saat merge.
+    """
+    submenu = {}
+
+    # --- Menu 1: Jenis Sampah (Ken) ---
+
+    # --- Menu 2: Nasabah (Gaga) ---
+
+    # --- Menu 3: Transaksi (Rama) ---
+
+    # --- Menu 4: Laporan (Gaga) ---
+
+    return MenuUtama(submenu)
+
+
+def main():
+    try:
+        conn = buka_koneksi()
+        siapkan_skema(conn)
+    except BankSampahError as e:
+        pesan_error(e)
+        return
+
+    try:
+        susun_menu(conn).jalankan()
+    except (KeyboardInterrupt, EOFError):
+        console.print("\nProgram dihentikan.")
+    finally:
+        conn.close()
+        console.print("Sampai jumpa!")
+
+
+if __name__ == "__main__":
+    main()
