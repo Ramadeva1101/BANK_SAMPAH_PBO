@@ -1,0 +1,58 @@
+"""Custom exception aplikasi Bank Sampah.
+
+Semua exception mewarisi BankSampahError, sehingga lapisan UI cukup
+menangkap BankSampahError untuk menampilkan pesan kesalahan.
+
+Exception khusus fitur ditambahkan oleh pemilik fitur di branch masing-masing:
+- SampahSudahTerdaftarError  (Ken)
+- NasabahSudahTerdaftarError (Gaga)
+- SaldoTidakCukupError       (Rama)
+"""
+
+
+class BankSampahError(Exception):
+    """Base exception untuk seluruh kesalahan aplikasi Bank Sampah."""
+
+
+class DataTidakValidError(BankSampahError):
+    """Input tidak memenuhi aturan bisnis, misalnya harga, berat, no HP, nama, atau jumlah."""
+
+
+class DataTidakDitemukanError(BankSampahError):
+    """Data dengan id tertentu tidak ada di database."""
+
+    def __init__(self, entitas, id_data):
+        self.entitas = entitas
+        self.id_data = id_data
+        super().__init__(f"{entitas} dengan id {id_data} tidak ditemukan")
+
+
+class DataMasihDipakaiError(BankSampahError):
+    """Data tidak bisa dihapus karena masih dirujuk oleh riwayat transaksi."""
+
+    def __init__(self, entitas, id_data):
+        self.entitas = entitas
+        self.id_data = id_data
+        super().__init__(
+            f"{entitas} dengan id {id_data} tidak bisa dihapus "
+            "karena masih dipakai di riwayat transaksi"
+        )
+
+
+class PenyimpananError(BankSampahError):
+    """Kesalahan database yang bukan pelanggaran aturan bisnis."""
+
+
+# ============================================================
+# Exception fitur Jenis Sampah (Ken)
+# ============================================================
+
+
+# ============================================================
+# Exception fitur Nasabah (Gaga)
+# ============================================================
+
+
+# ============================================================
+# Exception fitur Transaksi (Rama)
+# ============================================================
