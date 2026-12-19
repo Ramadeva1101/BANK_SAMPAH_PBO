@@ -15,7 +15,12 @@ def susun_menu(conn):
     """
     submenu = {}
 
-    # --- Menu 1: Jenis Sampah (Ken) ---
+    # --- Menu 1: Jenis Sampah (Ken) ---  
+    from banksampah.repositories.sampah_repo import SampahRepository
+    from banksampah.services.sampah_service import SampahService
+    from banksampah.ui.sampah_menu import SampahMenu
+
+    submenu["1"] = SampahMenu(SampahService(conn, SampahRepository(conn)))
 
     # --- Menu 2: Nasabah (Gaga) ---
 
