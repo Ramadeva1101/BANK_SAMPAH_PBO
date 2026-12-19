@@ -47,6 +47,12 @@ class PenyimpananError(BankSampahError):
 # Exception fitur Jenis Sampah (Ken)
 # ============================================================
 
+class SampahSudahTerdaftarError(BankSampahError):
+    """Nama jenis sampah sudah dipakai (tanpa membedakan huruf besar/kecil)."""
+
+    def __init__(self, nama):
+        self.nama = nama
+        super().__init__(f"Jenis sampah '{nama}' sudah terdaftar")
 
 # ============================================================
 # Exception fitur Nasabah (Gaga)
