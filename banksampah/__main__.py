@@ -18,6 +18,11 @@ def susun_menu(conn):
     # --- Menu 1: Jenis Sampah (Ken) ---
 
     # --- Menu 2: Nasabah (Gaga) ---
+    from banksampah.repositories.nasabah_repo import NasabahRepository
+    from banksampah.services.nasabah_service import NasabahService
+    from banksampah.ui.nasabah_menu import NasabahMenu
+
+    submenu["2"] = NasabahMenu(NasabahService(conn, NasabahRepository(conn)))
 
     # --- Menu 3: Transaksi (Rama) ---
 
