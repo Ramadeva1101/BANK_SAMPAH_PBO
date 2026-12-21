@@ -58,6 +58,13 @@ class SampahSudahTerdaftarError(BankSampahError):
 # Exception fitur Nasabah (Gaga)
 # ============================================================
 
+class NasabahSudahTerdaftarError(BankSampahError):
+    """No HP sudah dipakai nasabah lain."""
+
+    def __init__(self, no_hp):
+        self.no_hp = no_hp
+        super().__init__(f"Nasabah dengan No HP {no_hp} sudah terdaftar")
+
 
 # ============================================================
 # Exception fitur Transaksi (Rama)
