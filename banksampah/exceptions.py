@@ -69,3 +69,15 @@ class NasabahSudahTerdaftarError(BankSampahError):
 # ============================================================
 # Exception fitur Transaksi (Rama)
 # ============================================================
+
+class SaldoTidakCukupError(BankSampahError):
+    """Saldo nasabah tidak cukup untuk penarikan atau pembatalan setoran."""
+
+    def __init__(self, saldo, dibutuhkan):
+        self.saldo = saldo
+        self.dibutuhkan = dibutuhkan
+        saldo_teks = f"{saldo:,}".replace(",", ".")
+        dibutuhkan_teks = f"{dibutuhkan:,}".replace(",", ".")
+        super().__init__(
+            f"Saldo tidak cukup (saldo Rp{saldo_teks}, dibutuhkan Rp{dibutuhkan_teks})"
+        )
