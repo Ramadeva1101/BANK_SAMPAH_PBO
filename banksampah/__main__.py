@@ -30,6 +30,15 @@ def susun_menu(conn):
     submenu["2"] = NasabahMenu(NasabahService(conn, NasabahRepository(conn)))
 
     # --- Menu 3: Transaksi (Rama) ---
+    from banksampah.repositories.nasabah_repo import NasabahRepository
+    from banksampah.repositories.sampah_repo import SampahRepository
+    from banksampah.repositories.transaksi_repo import TransaksiRepository
+    from banksampah.services.transaksi_service import TransaksiService
+    from banksampah.ui.transaksi_menu import TransaksiMenu
+
+    submenu["3"] = TransaksiMenu(TransaksiService(
+        conn, TransaksiRepository(conn), NasabahRepository(conn), SampahRepository(conn)
+    ))
 
     # --- Menu 4: Laporan (Gaga) ---
 
