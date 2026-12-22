@@ -3,7 +3,7 @@
 import unittest
 
 from banksampah.database import buka_koneksi, siapkan_skema
-from banksampah.exceptions import PenyimpananError
+from banksampah.exceptions import DataTidakValidError, PenyimpananError
 from banksampah.repositories.base import BaseRepository, CrudRepository
 from banksampah.ui.menu_base import Menu
 from banksampah.ui.menu_utama import MenuUtama
@@ -50,6 +50,20 @@ class TestJalankanQuery(unittest.TestCase):
                            ("Budi", "081234567890", -5))
         with self.assertRaises(PenyimpananError):
             repo._jalankan("SELECT * FROM tabel_tidak_ada")
+        conn.close()
+
+    def test_angka_terlalu_besar_jadi_data_tidak_valid(self):
+        # Angka di luar batas INTEGER SQLite tidak boleh membuat aplikasi crash.
+        class RepoUji(BaseRepository):
+            def tambah(self, obj): ...
+            def cari(self, id_data): ...
+            def semua(self): ...
+            def _ke_objek(self, baris): ...
+
+        conn = buka_koneksi(":memory:")
+        siapkan_skema(conn)
+        with self.assertRaises(DataTidakValidError):
+            RepoUji(conn)._jalankan("SELECT * FROM nasabah WHERE id = ?", (10 ** 30,))
         conn.close()
 
 

@@ -410,7 +410,7 @@ Menjalankan aplikasi:
 python -m banksampah
 ```
 
-Menjalankan unit test (106 test):
+Menjalankan unit test (107 test):
 
 ```bash
 python -m unittest -v

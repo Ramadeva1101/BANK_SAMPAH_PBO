@@ -9,7 +9,7 @@ Aturan untuk semua repository:
 import sqlite3
 from abc import ABC, abstractmethod
 
-from banksampah.exceptions import PenyimpananError
+from banksampah.exceptions import DataTidakValidError, PenyimpananError
 
 
 class BaseRepository(ABC):
@@ -47,6 +47,9 @@ class BaseRepository(ABC):
             raise PenyimpananError(f"Data ditolak database: {e}") from e
         except sqlite3.Error as e:
             raise PenyimpananError(f"Gagal mengakses database: {e}") from e
+        except OverflowError as e:
+            # SQLite INTEGER maksimal 64-bit; angka input yang lebih besar tidak bisa disimpan.
+            raise DataTidakValidError("Angka terlalu besar") from e
 
 
 class CrudRepository(BaseRepository):
