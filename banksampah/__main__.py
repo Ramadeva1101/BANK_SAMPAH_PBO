@@ -41,7 +41,12 @@ def susun_menu(conn):
     ))
 
     # --- Menu 4: Laporan (Gaga) ---
+    from banksampah.repositories.laporan_repo import LaporanRepository
+    from banksampah.services.laporan_service import LaporanService
+    from banksampah.ui.laporan_menu import LaporanMenu
 
+    submenu["4"] = LaporanMenu(LaporanService(LaporanRepository(conn)))
+    
     return MenuUtama(submenu)
 
 
